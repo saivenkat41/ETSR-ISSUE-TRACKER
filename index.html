@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etsr Site Issue Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">ETSR</div><div><h1>Etsr Site Issue Tracker</h1><p>Shared live issue register</p></div></div>
+  <div class="top-actions"><span id="connection" class="connection"><i></i> Connecting…</span><button id="refreshBtn" class="btn btn-light">↻ Refresh</button><button id="exportBtn" class="btn btn-dark">↓ Download Excel</button></div>
+</header>
+<main class="wrap">
+  <section class="intro"><div><p class="eyebrow">SITE SUPPORT • ISSUE MANAGEMENT</p><h2>Track issues. Close them. Keep everyone updated.</h2><p class="sub">New reports appear in red as pending. When an issue is marked solved, the shared Google Sheet is updated.</p></div><div class="live-pill"><span></span> Live sheet sync</div></section>
+  <section class="stats">
+    <article class="stat stat-red"><div class="stat-label">Pending issues</div><div id="pendingCount" class="stat-num">—</div><div class="stat-foot">Awaiting resolution</div></article>
+    <article class="stat stat-green"><div class="stat-label">Solved issues</div><div id="solvedCount" class="stat-num">—</div><div class="stat-foot">Marked as completed</div></article>
+    <article class="stat stat-blue"><div class="stat-label">Total issues</div><div id="totalCount" class="stat-num">—</div><div class="stat-foot">All recorded reports</div></article>
+  </section>
+  <section class="panel report-panel">
+    <div class="panel-heading"><div><span class="step">01</span><div><h3>Report a new issue</h3><p>Enter the issue details below.</p></div></div><span class="required-note">* Required fields</span></div>
+    <form id="issueForm">
+      <div class="form-grid">
+        <label>Station Code <b>*</b><input id="station" required maxlength="40" placeholder="e.g. PGT JN"></label>
+        <label>Issue Type <b>*</b><select id="issueType" required><option value="">Select issue type</option><option>Hardware</option><option>Software</option><option>EVENTS NOT TRIGGERED</option><option>Power / UPS</option><option>Display / Monitor</option><option>BLOCK LINE ISSUE</option><option>APPLICATION HANG ISSUE</option><option>CABLE ISSUE</option></select></label>
+        <label class="wide">Issue Description <b>*</b><textarea id="issue" required rows="3" maxlength="1500" placeholder="Describe the issue clearly…"></textarea></label>
+        <label>Date <b>*</b><input id="issueDate" type="date" required></label>
+      </div>
+      <div class="form-bottom"><span class="status-preview"><span class="dot red"></span> New issues are saved as <strong>PENDING</strong></span><button class="btn btn-primary" id="submitBtn" type="submit">＋ Submit Issue</button></div>
+      <p id="formMessage" class="form-message" role="status"></p>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="list-head"><div><span class="step">02</span><div><h3>Issue register</h3><p>Automatically refreshes from the shared Google Sheet.</p></div></div><div class="filters"><input id="searchBox" type="search" placeholder="Search station or issue…"><select id="statusFilter"><option value="ALL">All statuses</option><option value="PENDING">Pending</option><option value="SOLVED">Solved</option></select></div></div>
+    <div class="legend"><span><i class="dot red"></i> Pending</span><span><i class="dot green"></i> Solved</span><span id="lastUpdated">Waiting for first sync</span></div>
+    <div id="issueList" class="issue-list"><div class="empty">Loading issues from Google Sheet…</div></div>
+  </section>
+  <footer>Etsr Site Issue Tracker <span>•</span> Shared data is stored in your Google Sheet</footer>
+</main>
+<iframe name="submitFrame" id="submitFrame" class="hidden-frame"></iframe>
+<script src="app.js"></script>
+</body></html>
